@@ -10,9 +10,10 @@ jobs:
     steps:
       - name: download Python
         run: |
-           sudo apt-get update
-           sudo apt-get upgrade -y
-           sudo apt-get install python3.11
-           echo "Python version"
-           python3 --version
+          sudo apt-get update
+          sudo apt-get upgrade -y
+          sudo apt-get install -y python3.11
+
+          echo "Python version:"
+          python3.11 --version
         
