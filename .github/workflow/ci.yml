@@ -1,0 +1,14 @@
+name : CI
+on:
+  push:
+    branches: [ main ]
+  runs-on: ubuntu-latest
+  steps:
+    - name: download Python
+    - runs: |
+        sudo apt-get update
+        sudo apt-get upgrade -y
+        sudo apt-get install python3.11
+        echo "Python version"
+        python3 --version
+        
