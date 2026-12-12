@@ -8,12 +8,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: download Python
-        run: |
-          sudo apt-get update
-          sudo apt-get upgrade -y
-          sudo apt-get install -y python3.11
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-          echo "Python version:"
-          python3.11 --version
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check Python
+        run: python --version
+
+      # - name: Install Dependencies
+      #   run: pip install -r requirements.txt
+
+      - name: Run Python File
+        run: python app.py
         
